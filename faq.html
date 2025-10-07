@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQs - PetPal Accessories</title>
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class=""><h1><b>🐾 PetPal</b></h1></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+		<li><a href="about.html">About</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="faq.html" class="active">FAQs</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+		<li><a href="admin_dashboard.php">Admin Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <h1>Frequently Asked Questions</h1>
+
+    <div class="faq-item">
+      <button class="faq-question">What is PetPal Accessories?</button>
+      <div class="faq-answer">
+        <p>PetPal Accessories is your one-stop shop for high-quality, adorable, and safe accessories for your furry friends!</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Do you offer home delivery?</button>
+      <div class="faq-answer">
+        <p>Yes! We provide fast and safe home delivery services across India for all pet products.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">What payment methods do you accept?</button>
+      <div class="faq-answer">
+        <p>We accept credit/debit cards, UPI, net banking, and Cash on Delivery (COD) options.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Can I return or exchange items?</button>
+      <div class="faq-answer">
+        <p>Absolutely! You can return or exchange items within 7 days if they're unused and in original packaging.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Do you sell accessories for all pets?</button>
+      <div class="faq-answer">
+        <p>Currently, we focus on dogs and cats, but we're expanding soon to include small pets and birds!</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 PetPal Accessories | Designed with ❤️
+  </footer>
+
+  <script>
+    const items = document.querySelectorAll('.faq-item');
+    items.forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      btn.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

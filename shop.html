@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PetPal Products</title>
+  <link rel="stylesheet" href="styles.css" />
+  
+</head>
+<body>
+  <header>
+  
+    <div class=""><h1><b>🐾 PetPal</b></h1></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+		<li><a href="about.html">About</a></li>
+        <li><a href="shop.html" class="active">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+		<li><a href="feedback.html">Feedback</a></li>
+		<li><a href="admin_dashboard.php">Admin Dashboard</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <section class="products-section">
+    <h1>Explore Our Pet Accessories</h1>
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="p1.jpeg" />
+        <h3>Dog Collar</h3>
+        <p>₹399</p>
+        <button onClick="addToCart(1, 'Dog Collar', 399, 'p1.jpeg')">Add to Cart</button>
+      </div>
+	  
+      <div class="product-card">
+        <img src="p2.jpeg" />
+        <h3>Cat Feeder</h3>
+        <p>₹699</p>
+        <button onClick="addToCart(2, 'Cat Feeder', 699, 'p2.jpeg')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="p3.jpeg" />
+        <h3>Bird Toys</h3>
+        <p>₹299</p>
+        <button onClick="addToCart(3, 'Bird Toys', 299, 'p3.jpeg')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="p4.jpeg" />
+        <h3>Dog Bed</h3>
+        <p>₹899</p>
+        <button onClick="addToCart(4, 'Dog Bed', 899, 'p4.jpeg')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="p5.jpeg" />
+        <h3>Pet Shampoo</h3>
+        <p>₹249</p>
+        <button onClick="addToCart(5, 'Pet Shampoo', 249, 'p5.jpeg')">Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="p6.jpeg" />
+        <h3>Leash Set</h3>
+        <p>₹599</p>
+        <button onClick="addToCart(6, 'Leash Set', 599, 'p6.jpeg')">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 PetPal Accessories | Designed with ❤️</p>
+  </footer>
+  <script>
+    function addToCart(id, name, price, image) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      let item = cart.find(p => p.id === id);
+      if (item) {
+        item.quantity += 1;
+      } else {
+        cart.push({ id, name, price, image, quantity: 1 });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(name + " added to cart!");
+    }
+  </script>
+</body>
+</html>

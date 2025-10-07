@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetPal Accessories - Home</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  
+</head>
+<body>
+  <header>
+    <div class=""><h1><b>🐾 PetPal</b></h1></div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+		<li><a href="about.html">About</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+		<li><a href="feedback.html">Feedback</a></li>
+		<li><a href="admin_dashboard.php">Admin Dashboard</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+  <div class="slider-container">
+        <!-- Slider Images -->
+        <img class="mySlides" src="b1.png" >
+        <img class="mySlides" src="b2.png" >
+        <img class="mySlides" src="b3.png" >
+
+        <!-- Previous and Next buttons -->
+        <a class="prev" onClick="plusSlides(-1)">&#10094;</a>
+        <a class="next" onClick="plusSlides(1)">&#10095;</a>    </div>
+
+    <!-- Overlay Text Content -->
+    <div class="overlay-text-container">
+	<br><br><br><br><br><br>
+	    <center>
+        <h1>Welcome to PetPal Accessories</h1><br><br>
+        <p><strong>
+            Discover adorable, durable, and affordable accessories for your furry
+            friends. From comfy collars to interactive toys — we have everything
+            to pamper your pet!</strong>        </p><br><br>
+        <a href="shop.html" class="shop-now-button">Shop Now</a>
+		</center>
+    </div>
+
+  </section>
+
+  
+  
+
+  <footer>
+    <p>&copy; 2025 PetPal Accessories | Designed with ❤️</p>
+  </footer>
+  
+  <script>
+        let slideIndex = 0; 
+        let slideInterval; 
+
+        
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+
+            if (n >= slides.length) { slideIndex = 0; }
+            if (n < 0) { slideIndex = slides.length - 1; }
+
+
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+
+
+            if (slides[slideIndex]) { 
+			
+                slides[slideIndex].style.display = "block";
+            }
+        }
+
+        function plusSlides(n) {
+            clearInterval(slideInterval); 
+			
+            slideIndex += n; 
+            showSlides(slideIndex); 
+            startAutoSlide(); 
+        }
+
+    </script>
+</body>
+</html>

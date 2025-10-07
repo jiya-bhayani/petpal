@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetPal Accessories - Login</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <div class=""><h1><b>🐾 PetPal</b></h1></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+		<li><a href="about.html">About</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html" class="active">Login</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+		<li><a href="admin_dashboard.php">Admin Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <h1>Login to Your Account</h1>
+    <form class="form-box" onSubmit="return loginUser()">
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+    <p>Don't have an account? <a href="register.html" style="color: #e25825;">Register here</a></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 PetPal Accessories | Designed with ❤️</p>
+  </footer>
+  
+  <script>
+    function loginUser() {
+      const username = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (username === "" || password === "") {
+        alert("Please enter both username and password.");
+        return false;
+      }else {
+        alert("🎉 Login Successful! Welcome to PETPAL 🐾");
+        window.location.href = "login.html";
+        return false; 
+      }
+    }
+  </script>
+</body>
+</html>

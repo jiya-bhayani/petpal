@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart - PetPal Accessories</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+  table { width: 80%; margin: auto; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    th { background: #cfa568; color: white; }
+    img { width: 60px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class=""><h1><b>🐾 PetPal</b></h1></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+		<li><a href="about.html">About</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="cart.html" class="active">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="faq.html">FAQs</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+		<li><a href="admin_dashboard.php">Admin Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="cart-container">
+    <h1>Your Shopping Cart</h1>
+    <table id="cartTable">
+    <tr>
+      <th>Product</th>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th>Total</th>
+      <th>Action</th>
+    </tr>
+  </table>
+
+    <div class="cart-summary">
+      
+      <a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 PetPal Accessories | Designed with ❤️</p>
+  </footer>
+  
+  <script>
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let table = document.getElementById("cartTable");
+      let subtotal = 0;
+
+      // Remove old rows
+      table.querySelectorAll("tr:not(:first-child)").forEach(tr => tr.remove());
+
+      cart.forEach(item => {
+        let row = table.insertRow();
+        row.innerHTML = `
+          <td><img src="${item.image}" alt="${item.name}"></td>
+          <td>${item.name}</td>
+          <td>₹${item.price}</td>
+          <td>${item.quantity}</td>
+          <td>₹${item.price * item.quantity}</td>
+          <td><button onclick="removeFromCart(${item.id})">Remove</button></td>
+        `;
+        subtotal += item.price * item.quantity;
+      });
+
+      document.getElementById("subtotal").innerText = "Subtotal: ₹" + subtotal;
+    }
+
+    function removeFromCart(id) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart = cart.filter(item => item.id !== id);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      loadCart();
+    }
+
+    loadCart();
+  </script>
+</body>
+</html>
